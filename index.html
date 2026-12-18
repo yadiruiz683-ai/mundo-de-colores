@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mundo de Colores</title>
+<style>
+body{margin:0;font-family:Arial;background:#fff4fa;text-align:center;color:#56345f}
+header{background:#ff8ec7;padding:20px;color:white}
+h1{margin:5px;font-size:30px}
+main{padding:15px}
+canvas{background:white;border:4px solid #ffc2df;border-radius:18px;width:100%;max-width:500px;touch-action:none}
+.colors{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:18px}
+.color{width:42px;height:42px;border-radius:50%;border:3px solid white;box-shadow:0 1px 5px #aaa}
+button{background:#9b70ed;color:white;border:0;border-radius:15px;padding:13px 20px;font-size:17px;margin:5px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌈 Mundo de Colores</h1>
+<p>¡Aprende, juega y colorea!</p>
+</header>
+<main>
+<h2>🎨 Mi primer dibujo</h2>
+<p>¡Elige un color y dibuja!</p>
+<div class="colors" id="colors"></div>
+<canvas id="canvas" width="600" height="420"></canvas>
+<br>
+<button onclick="clearCanvas()">🧹 Borrar dibujo</button>
+<h2>⭐ ¡Muy bien! ⭐</h2>
+<p>¡Sigue aprendiendo y divirtiéndote!</p>
+</main>
+<script>
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
+let color='#ff4081',drawing=false;
+const palette=['#ff4081','#ff9800','#ffeb3b','#4caf50','#2196f3','#9c27b0','#795548','#000000'];
+palette.forEach(c=>{
+let b=document.createElement('button');
+b.className='color';b.style.background=c;
+b.onclick=()=>color=c;
+document.getElementById('colors').appendChild(b);
+});
+function pos(e){
+const r=canvas.getBoundingClientRect();
+return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};
+}
+canvas.addEventListener('pointerdown',e=>{
+drawing=true;let p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);
+});
+canvas.addEventListener('pointermove',e=>{
+if(!drawing)return;
+let p=pos(e);ctx.lineWidth=12;ctx.lineCap='round';
+ctx.strokeStyle=color;ctx.lineTo(p.x,p.y);ctx.stroke();
+});
+function stop(){drawing=false;ctx.beginPath();}
+canvas.addEventListener('pointerup',stop);
+canvas.addEventListener('pointercancel',stop);
+canvas.addEventListener('pointerleave',stop);
+function clearCanvas(){ctx.clearRect(0,0,canvas.width,canvas.height);}
+</script>
+</body>
+</html>
